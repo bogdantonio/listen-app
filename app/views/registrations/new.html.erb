@@ -1,16 +1,12 @@
-<% content_for :page_styles do %>
-  <%= stylesheet_link_tag "registrations/new", "data-turbo-track": "reload" %>
-<% end %>
+<main class="auth-page">
+  <section class="auth-card">
 
-<main class="signup-page">
-  <section class="signup-card">
-
-    <div class="signup-heading">
+    <div class="auth-heading">
       <%= image_tag "audio-waveform.svg",
-          class: "signup-logo",
+          class: "auth-logo",
           alt: "Listen logo" %>
 
-      <h1>Create an account<span class="signup-orange">.</span></h1>
+      <h1>Create an account<span class="orange-text">.</span></h1>
       <p>Join Listen and make music your space.</p>
     </div>
 
@@ -28,9 +24,9 @@
     <%= form_with url: registration_path,
                   local: true,
                   method: :post,
-                  html: { class: "signup-form", novalidate: true } do |form| %>
+                  html: { class: "auth-form", novalidate: true } do |form| %>
 
-      <div class="signup-form-group">
+      <div class="form-group">
         <%= form.label :email_address, "Email address" %>
 
         <%= form.email_field :email_address,
@@ -38,43 +34,43 @@
             autocomplete: "email",
             required: true,
             value: @user.email_address,
-            class: "signup-input" %>
+            class: "auth-input" %>
       </div>
 
-      <div class="signup-form-group" data-controller="password-requirements">
+      <div class="form-group" data-controller="password-requirements">
         <%= form.label :password, "Password" %>
 
         <%= render "shared/password_field", form: form, attribute: :password,
             placeholder: "Create a password",
             autocomplete: "new-password",
-            class: "signup-input",
+            class: "auth-input",
             aria: { describedby: "password-requirements" },
             data: { password_requirements_target: "input", action: "password-requirements#check" } %>
 
         <%= render "shared/password_requirements", id: "password-requirements" %>
       </div>
 
-      <div class="signup-form-group">
+      <div class="form-group">
         <%= form.label :password_confirmation, "Confirm password" %>
         
         <%= render "shared/password_field", form: form, attribute: :password_confirmation,
             placeholder: "Repeat your password",
             autocomplete: "new-password",
-            class: "signup-input" %>
+            class: "auth-input" %>
       </div>
 
-      <%= form.submit "Create account", class: "signup-submit" %>
+      <%= form.submit "Create account", class: "auth-button" %>
 
     <% end %>
 
-    <div class="signup-divider">
+    <div class="auth-divider">
       <span>ALREADY A MEMBER?</span>
     </div>
 
-    <div class="signup-footer">
+    <div class="auth-footer">
       <p>Welcome back to your listening space.</p>
       <%= link_to "Log in to your account", new_session_path,
-          class: "signup-login-button" %>
+          class: "auth-secondary-button" %>
     </div>
 
   </section>

@@ -1,8 +1,10 @@
+/* Shared by the login, sign-up and password reset pages. */
+
 /* ========================================
-   SIGN UP PAGE
+   PAGE
 ======================================== */
 
-.signup-page {
+.auth-page {
     min-height: 100vh;
     min-height: 100svh;
     width: 100%;
@@ -24,16 +26,16 @@
 }
 
 /* ========================================
-   SIGN UP CARD
+   CARD
 ======================================== */
 
-.signup-card {
+.auth-card {
     position: relative;
 
     width: 100%;
     max-width: 460px;
 
-    padding: 38px 42px;
+    padding: 48px 42px;
 
     background: rgba(17, 24, 39, 0.94);
 
@@ -45,9 +47,9 @@
         0 0 60px rgba(57, 123, 255, 0.04);
 }
 
-/* Subtle blue highlight at the top */
+/* Subtle blue line at the top of the card */
 
-.signup-card::before {
+.auth-card::before {
     content: "";
 
     position: absolute;
@@ -67,34 +69,30 @@
    HEADING AND LOGO
 ======================================== */
 
-.signup-heading {
+.auth-heading {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 38px;
 }
 
-.signup-logo {
+.auth-logo {
     width: 44px;
     height: 44px;
 
     margin-bottom: 18px;
 }
 
-.signup-heading h1 {
+.auth-heading h1 {
     margin: 0 0 12px;
 
-    font-size: clamp(26px, 4vw, 32px);
+    font-size: clamp(27px, 4vw, 34px);
     font-weight: 800;
     letter-spacing: -1.3px;
 }
 
-.signup-orange {
-    color: var(--cantaloupe-orange);
-}
-
-.signup-heading p {
+.auth-heading p {
     margin: 0;
-
     color: var(--text-secondary);
+
     font-size: 14px;
     line-height: 1.6;
 }
@@ -109,6 +107,7 @@
     margin-bottom: 20px;
     border-radius: 10px;
     font-size: 13px;
+    line-height: 1.5;
     text-align: center;
 }
 
@@ -128,36 +127,36 @@
    FORM
 ======================================== */
 
-.signup-form {
+.auth-form {
     display: flex;
     flex-direction: column;
-    gap: 19px;
+    gap: 24px;
 }
 
-.signup-form-group {
+.form-group {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
 }
 
-.signup-form-group label {
+.form-group label {
     color: var(--text-primary);
     font-size: 13px;
     font-weight: 600;
 }
 
-.signup-input {
+.auth-input {
     width: 100%;
     height: 52px;
 
     padding: 0 16px;
 
     background: rgba(8, 11, 20, 0.75);
-
     border: 1px solid var(--border-color);
     border-radius: 12px;
 
     color: var(--text-primary);
+    font: inherit;
     font-size: 14px;
 
     outline: none;
@@ -168,16 +167,17 @@
         background 0.2s;
 }
 
-.signup-input::placeholder {
+.auth-input::placeholder {
     color: #67748C;
 }
 
-.signup-input:hover {
+.auth-input:hover {
     border-color: #40516E;
 }
 
-.signup-input:focus {
+.auth-input:focus {
     background: var(--input-background);
+
     border-color: var(--electric-blue);
 
     box-shadow:
@@ -185,14 +185,39 @@
 }
 
 /* ========================================
-   CREATE ACCOUNT BUTTON
+   PASSWORD LABEL AND LINK
 ======================================== */
 
-.signup-submit {
-    width: 100%;
-    min-height: 46px;
+.password-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
 
-    margin-top: 4px;
+.forgot-link {
+    color: var(--cantaloupe-orange);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: #FFCAA7;
+    text-decoration: underline;
+}
+
+/* ========================================
+   PRIMARY BUTTON
+======================================== */
+
+.auth-button {
+    width: 100%;
+    min-height: 52px;
+
+    margin-top: 6px;
     padding: 14px 20px;
 
     background: var(--electric-blue);
@@ -201,13 +226,13 @@
     border-radius: 12px;
 
     color: white;
+    font: inherit;
     font-size: 15px;
     font-weight: 700;
 
     cursor: pointer;
 
-    box-shadow:
-        0 6px 22px rgba(57, 123, 255, 0.18);
+    box-shadow: 0 6px 22px rgba(57, 123, 255, 0.18);
 
     transition:
         background-color 0.2s,
@@ -215,16 +240,15 @@
         transform 0.2s;
 }
 
-.signup-submit:hover {
+.auth-button:hover {
     background: var(--blue-hover);
 
-    box-shadow:
-        0 10px 30px rgba(57, 123, 255, 0.28);
+    box-shadow: 0 10px 30px rgba(57, 123, 255, 0.28);
 
     transform: translateY(-2px);
 }
 
-.signup-submit:active {
+.auth-button:active {
     transform: translateY(0);
 }
 
@@ -232,12 +256,14 @@
    DIVIDER
 ======================================== */
 
-.signup-divider {
+.auth-divider {
+    position: relative;
+
     display: flex;
     align-items: center;
     gap: 15px;
 
-    margin: 22px 0 16px;
+    margin: 32px 0 22px;
 
     color: #75839B;
 
@@ -246,8 +272,8 @@
     letter-spacing: 2px;
 }
 
-.signup-divider::before,
-.signup-divider::after {
+.auth-divider::before,
+.auth-divider::after {
     content: "";
     flex: 1;
 
@@ -255,32 +281,32 @@
     background: var(--border-color);
 }
 
-.signup-divider span {
+.auth-divider span {
     white-space: nowrap;
 }
 
 /* ========================================
-   LOGIN FOOTER
+   FOOTER AND SECONDARY BUTTON
 ======================================== */
 
-.signup-footer {
+.auth-footer {
     text-align: center;
 }
 
-.signup-footer p {
-    margin: 0 0 18px;
+.auth-footer p {
+    margin: 0 0 17px;
 
     color: var(--text-secondary);
     font-size: 13px;
 }
 
-.signup-login-button {
+.auth-secondary-button {
     display: flex;
     align-items: center;
     justify-content: center;
 
     width: 100%;
-    min-height: 46px;
+    min-height: 50px;
 
     padding: 12px 20px;
 
@@ -300,7 +326,7 @@
         transform 0.2s;
 }
 
-.signup-login-button:hover {
+.auth-secondary-button:hover {
     background: rgba(255, 173, 122, 0.10);
     transform: translateY(-2px);
 }
@@ -310,24 +336,24 @@
 ======================================== */
 
 @media (max-width: 480px) {
-    .signup-page {
+    .auth-page {
         padding: 20px 15px;
     }
 
-    .signup-card {
-        padding: 34px 24px;
+    .auth-card {
+        padding: 36px 24px;
         border-radius: 18px;
     }
 
-    .signup-heading {
-        margin-bottom: 26px;
+    .auth-heading {
+        margin-bottom: 30px;
     }
 
-    .signup-heading h1 {
-        font-size: 27px;
+    .auth-heading h1 {
+        font-size: 28px;
     }
 
-    .signup-form {
-        gap: 17px;
+    .auth-form {
+        gap: 20px;
     }
 }

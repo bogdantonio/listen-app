@@ -180,10 +180,6 @@
     line-height: 1;
 }
 
-.orange-text {
-    color: var(--cantaloupe-orange);
-}
-
 .splash-subtitle {
     margin: 0 0 30px;
 
@@ -191,10 +187,6 @@
     font-weight: 750;
     letter-spacing: -1.5px;
     line-height: 1.15;
-}
-
-.blue-text {
-    color: var(--electric-blue);
 }
 
 .splash-description {

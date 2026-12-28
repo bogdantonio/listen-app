@@ -48,3 +48,15 @@ body {
     font-family: 'Inter', sans-serif;
     color: var(--text-primary);
 }
+
+/* ========================================
+   TEXT COLORS
+======================================== */
+
+.orange-text {
+    color: var(--cantaloupe-orange);
+}
+
+.blue-text {
+    color: var(--electric-blue);
+}
