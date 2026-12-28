@@ -1,6 +1,27 @@
-<p>
-  You can reset your password on
-  <%= link_to "this password reset page", edit_password_url(@user.password_reset_token) %>.
+<h1 style="margin: 0 0 12px; color: #F4F6FC; font-size: 26px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.25;">Reset your password<span style="color: #FFAD7A;">.</span></h1>
 
-  This link will expire in <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
+<p style="margin: 0 0 28px; color: #929DB3;">
+  We received a request to reset the password for your Listen account. Choose a new one with the button below.
+</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  <tr>
+    <td align="center" bgcolor="#397BFF" style="background-color: #397BFF; border-radius: 12px;">
+      <%= link_to "Reset password", @reset_url,
+          style: "display: block; padding: 15px 20px; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none;" %>
+    </td>
+  </tr>
+</table>
+
+<p style="margin: 20px 0 0; color: #929DB3; font-size: 13px;">
+  This link expires in <%= distance_of_time_in_words(0, @expires_in) %>.
+</p>
+
+<p style="margin: 28px 0 0; padding-top: 24px; border-top: 1px solid #26344D; color: #929DB3; font-size: 12px;">
+  Button not working? Open this link instead:<br>
+  <%= link_to @reset_url, @reset_url, style: "color: #FFAD7A; word-break: break-all;" %>
+</p>
+
+<p style="margin: 16px 0 0; color: #929DB3; font-size: 12px;">
+  If you didn't request this, you can ignore this email. Your password won't change.
 </p>
