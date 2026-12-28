@@ -17,39 +17,54 @@
     <%= tag.div(flash[:alert], class: "auth-alert", role: "alert") if flash[:alert] %>
     <%= tag.div(flash[:notice], class: "auth-notice", role: "status") if flash[:notice] %>
 
+    <% if @user.errors.any? %>
+      <div class="auth-alert" role="alert">
+        <% @user.errors.full_messages.each do |message| %>
+          <div><%= message %></div>
+        <% end %>
+      </div>
+    <% end %>
+
     <%= form_with url: registration_path,
                   local: true,
                   method: :post,
-                  html: { class: "signup-form" } do %>
+                  html: { class: "signup-form" } do |form| %>
 
       <div class="signup-form-group">
-        <%= label_tag :email, "Email address" %>
-        <%= email_field_tag :email, nil,
+        <%= form.label :email_address, "Email address" %>
+
+        <%= form.email_field :email_address,
             placeholder: "you@example.com",
             autocomplete: "email",
             required: true,
+            value: @user.email_address,
             class: "signup-input" %>
       </div>
 
       <div class="signup-form-group">
-        <%= label_tag :password, "Password" %>
-        <%= password_field_tag :password, nil,
-            placeholder: "Create a password",
+        <%= form.label :password, "Password" %>
+
+        <%= form.password_field :password,
+            placeholder: "At least #{User::MIN_PASSWORD_LENGTH} characters",
+            minlength: User::MIN_PASSWORD_LENGTH,
             autocomplete: "new-password",
             required: true,
+            maxlength: 72,
             class: "signup-input" %>
       </div>
 
       <div class="signup-form-group">
-        <%= label_tag :confirm_password, "Confirm password" %>
-        <%= password_field_tag :confirm_password, nil,
+        <%= form.label :password_confirmation, "Confirm password" %>
+        
+        <%= form.password_field :password_confirmation,
             placeholder: "Repeat your password",
             autocomplete: "new-password",
             required: true,
+            maxlength: 72,
             class: "signup-input" %>
       </div>
 
-      <%= submit_tag "Create account", class: "signup-submit" %>
+      <%= form.submit "Create account", class: "signup-submit" %>
 
     <% end %>
 

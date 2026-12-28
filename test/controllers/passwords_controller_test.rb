@@ -41,7 +41,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   test "update" do
     assert_changes -> { @user.reload.password_digest } do
-      put password_path(@user.password_reset_token), params: { password: "new", password_confirmation: "new" }
+      put password_path(@user.password_reset_token), params: { password: "new-password", password_confirmation: "new-password" }
       assert_redirected_to new_session_path
     end
 
@@ -52,15 +52,43 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "update with non matching passwords" do
     token = @user.password_reset_token
     assert_no_changes -> { @user.reload.password_digest } do
-      put password_path(token), params: { password: "no", password_confirmation: "match" }
+      put password_path(token), params: { password: "new-password", password_confirmation: "different-password" }
       assert_redirected_to edit_password_path(token)
     end
 
     follow_redirect!
-    assert_notice "Passwords did not match"
+    assert_notice "Password confirmation doesn't match Password"
+  end
+
+  test "update with a short password" do
+    assert_password_rejected "short", "Password is too short"
+  end
+
+  test "update with a blank password" do
+    assert_password_rejected "", "Password can't be blank"
+  end
+
+  test "update signs the user out everywhere" do
+    @user.sessions.create!
+
+    put password_path(@user.password_reset_token), params: { password: "new-password", password_confirmation: "new-password" }
+
+    assert_empty @user.sessions.reload
   end
 
   private
+    def assert_password_rejected(password, message)
+      token = @user.password_reset_token
+
+      assert_no_changes -> { @user.reload.password_digest } do
+        put password_path(token), params: { password: password, password_confirmation: password }
+        assert_redirected_to edit_password_path(token)
+      end
+
+      follow_redirect!
+      assert_notice message
+    end
+
     def assert_notice(text)
       assert_select "div", /#{text}/
     end
