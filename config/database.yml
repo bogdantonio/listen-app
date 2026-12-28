@@ -31,7 +31,7 @@ development:
   username: tonis
 
   # The password associated with the PostgreSQL role (username).
-  password: <%= ENV.fetch("DB_PASSWORD").to_json %>
+  password: <%= ENV.fetch("ROLE_PASSWORD").to_json %>
 
   # Connect on a TCP socket. Omitted by default since the client uses a
   # domain socket that doesn't need configuration. Windows does not have
