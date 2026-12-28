@@ -76,6 +76,22 @@ body {
 }
 
 /* ========================================
+   HEADLINE FONT
+======================================== */
+
+/* Page titles and the app name. Everything else uses Inter, which also fills in for
+   letters that Big Shoulders doesn't have. It is narrow, so it needs larger sizes than Inter. */
+
+h1,
+h2,
+.navbar-brand,
+.home-brand {
+    font-family: 'Big Shoulders', 'Inter', sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+/* ========================================
    BRAND
 ======================================== */
 

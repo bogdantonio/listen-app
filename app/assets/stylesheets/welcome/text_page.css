@@ -12,17 +12,14 @@
 .text-page h1 {
     margin: 0 0 24px;
 
-    font-size: clamp(44px, 8vw, 72px);
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-size: clamp(56px, 10vw, 92px);
     line-height: 1;
 }
 
 .text-page h2 {
     margin: 48px 0 8px;
 
-    font-size: 20px;
-    letter-spacing: -0.3px;
+    font-size: 26px;
 }
 
 .text-page p {

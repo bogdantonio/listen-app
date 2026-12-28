@@ -76,10 +76,8 @@
 .welcome-title {
     margin: 0 0 24px;
 
-    font-size: clamp(76px, 10vw, 160px);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 0.95;
+    font-size: clamp(98px, 15vw, 240px);
+    line-height: 0.98;
 }
 
 .welcome-tagline {
