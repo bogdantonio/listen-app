@@ -15,17 +15,43 @@
    GLOBAL COLOR PALETTE
 ======================================== */
 
-:root {
-    --midnight-black: #080B14;
-    --card-black: #111827;
-    --electric-blue: #397BFF;
-    --blue-hover: #5590FF;
-    --cantaloupe-orange: #FFAD7A;
+/* The theme follows the device or browser setting: light here, dark below.
+   The mailer layout and public/*.html can't read these variables, so they repeat the values. */
 
-    --text-primary: #F4F6FC;
-    --text-secondary: #929DB3;
-    --input-background: #0B1220;
-    --border-color: #26344D;
+:root {
+    color-scheme: light dark;
+
+    --background: #E9EAEC;
+    --surface: #FFFFFF;
+    --border: #C9CBD0;
+    --input-border: #858992;
+
+    --text: #101113;
+    --text-muted: #565A62;
+
+    /* Orange is kept for the brand and the main action on a page.
+       It is too light for small text on white, so links use --text. */
+    --primary: #FF4F00;
+    --primary-hover: #FF6B26;
+    --on-primary: #101113;
+
+    --success: #17693D;
+    --error: #B42318;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #141517;
+        --surface: #1E2023;
+        --border: #363940;
+        --input-border: #7A7F89;
+
+        --text: #F1F2F4;
+        --text-muted: #A6ABB4;
+
+        --success: #7FD6A4;
+        --error: #FF9A8F;
+    }
 }
 
 /* ========================================
@@ -41,22 +67,20 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100%;
-    background-color: var(--midnight-black);
+    background-color: var(--background);
 }
 
 body {
     font-family: 'Inter', sans-serif;
-    color: var(--text-primary);
+    color: var(--text);
 }
 
 /* ========================================
-   TEXT COLORS
+   BRAND
 ======================================== */
 
-.orange-text {
-    color: var(--cantaloupe-orange);
-}
+/* The orange full stop after the name and page headings */
 
-.blue-text {
-    color: var(--electric-blue);
+.brand-dot {
+    color: var(--primary);
 }

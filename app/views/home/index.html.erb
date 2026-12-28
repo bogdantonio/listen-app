@@ -1,3 +1,16 @@
-<h2>Welcome, <%= Current.user.username %>!</h2>
+<% content_for :page_styles do %>
+  <%= stylesheet_link_tag "home/home", "data-turbo-track": "reload" %>
+<% end %>
 
-<%= button_to "Log out", session_path, method: :delete %>
+<header class="home-header">
+  <div class="home-brand">
+    <%= image_tag "audio-waveform.svg", alt: "" %>
+    <span>Listen</span>
+  </div>
+
+  <%= button_to "Log out", session_path, method: :delete, class: "home-logout" %>
+</header>
+
+<main class="home-content">
+  <h1>Welcome, <%= Current.user.username %>!</h1>
+</main>

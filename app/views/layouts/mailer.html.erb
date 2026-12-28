@@ -3,20 +3,30 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
-    <meta name="supported-color-schemes" content="dark">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+
+    <%# Dark theme, for the email apps that support it. !important is needed to override the inline styles. %>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .mail-page { background-color: #141517 !important; }
+        .mail-card { background-color: #1E2023 !important; border-color: #363940 !important; }
+        .mail-text { color: #F1F2F4 !important; }
+        .mail-muted { color: #A6ABB4 !important; border-color: #363940 !important; }
+      }
+    </style>
   </head>
 
   <%# Email apps ignore most stylesheets, so styles are inline and the layout uses tables. Colors match application.css. %>
-  <body style="margin: 0; padding: 0; background-color: #080B14;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#080B14" style="background-color: #080B14;">
+  <body class="mail-page" style="margin: 0; padding: 0; background-color: #E9EAEC;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#E9EAEC" class="mail-page" style="background-color: #E9EAEC;">
       <tr>
         <td align="center" style="padding: 40px 16px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#111827"
-                 style="max-width: 460px; background-color: #111827; border: 1px solid #26344D; border-top: 2px solid #397BFF; border-radius: 18px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" class="mail-card"
+                 style="max-width: 460px; background-color: #FFFFFF; border: 1px solid #C9CBD0; border-radius: 18px;">
             <tr>
-              <td align="center" style="padding: 40px 32px; color: #F4F6FC; font-family: Inter, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6;">
-                <p style="margin: 0 0 28px; font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">Listen<span style="color: #FFAD7A;">.</span></p>
+              <td align="center" class="mail-text" style="padding: 40px 32px; color: #101113; font-family: Inter, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6;">
+                <p style="margin: 0 0 28px; font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">Listen<span style="color: #FF4F00;">.</span></p>
 
                 <%= yield %>
               </td>

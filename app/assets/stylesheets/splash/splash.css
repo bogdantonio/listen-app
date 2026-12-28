@@ -11,8 +11,8 @@
     min-height: 100svh;
 
     overflow: hidden;
-    background: var(--midnight-black);
-    color: var(--text-primary);
+    background: var(--background);
+    color: var(--text);
 }
 
 
@@ -43,13 +43,22 @@
     background-position: center;
     background-repeat: no-repeat;
 
-    opacity: 0.85;
-    filter: contrast(1.15) brightness(0.75);
+    opacity: 0.95;
+}
+
+/* Dims the photo so it doesn't glare against the dark theme */
+
+@media (prefers-color-scheme: dark) {
+    .splash-vinyl {
+        filter: brightness(0.7);
+    }
 }
 
 /* ========================================
-   DARK OVERLAY
+   OVERLAY
 ======================================== */
+
+/* Fades the photo into the page so the text stays readable */
 
 .splash-overlay {
     position: absolute;
@@ -58,54 +67,12 @@
 
     background:
         linear-gradient(90deg,
-            #080B14 0%,
-            rgba(8, 11, 20, 0.98) 23%,
-            rgba(8, 11, 20, 0.88) 38%,
-            rgba(8, 11, 20, 0.40) 65%,
-            rgba(8, 11, 20, 0.12) 100%);
+            var(--background) 24%,
+            color-mix(in srgb, var(--background) 94%, transparent) 38%,
+            color-mix(in srgb, var(--background) 62%, transparent) 56%,
+            color-mix(in srgb, var(--background) 6%, transparent) 82%);
 
     pointer-events: none;
-}
-
-/* ========================================
-   COLORED LIGHTING
-======================================== */
-
-.splash-glow {
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: 50%;
-}
-
-/* Electric blue lighting at top-left */
-
-.splash-glow-blue {
-    width: 850px;
-    height: 850px;
-
-    top: -480px;
-    left: -400px;
-
-    background: radial-gradient(circle,
-            rgba(57, 123, 255, 0.27) 0%,
-            rgba(57, 123, 255, 0.12) 35%,
-            transparent 70%);
-}
-
-/* Cantaloupe orange lighting at bottom-right */
-
-.splash-glow-orange {
-    width: 900px;
-    height: 900px;
-
-    bottom: -550px;
-    right: -350px;
-
-    background: radial-gradient(circle,
-            rgba(255, 173, 122, 0.25) 0%,
-            rgba(255, 173, 122, 0.10) 40%,
-            transparent 70%);
 }
 
 /* ========================================
@@ -149,7 +116,7 @@
 }
 
 .brand-icon {
-    color: var(--cantaloupe-orange);
+    color: var(--primary);
     font-size: 34px;
 }
 
@@ -193,7 +160,7 @@
     max-width: 480px;
     margin: 0 0 45px;
 
-    color: #A4B4CF;
+    color: var(--text);
     font-size: 19px;
     line-height: 1.7;
 }
@@ -224,33 +191,37 @@
 
     transition:
         transform 0.2s,
-        background-color 0.2s,
-        box-shadow 0.2s;
+        background-color 0.2s;
 }
 
 .splash-button:hover {
     transform: translateY(-3px);
 }
 
+.splash-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
 .splash-button-primary {
-    background: var(--electric-blue);
-    border: 2px solid var(--electric-blue);
-    color: white;
+    background: var(--primary);
+    border: 2px solid var(--primary);
+    color: var(--on-primary);
 }
 
 .splash-button-primary:hover {
-    background: var(--blue-hover);
-    box-shadow: 0 8px 30px rgba(57, 123, 255, 0.3);
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
 }
 
 .splash-button-secondary {
-    background: rgba(8, 11, 20, 0.45);
-    border: 2px solid var(--cantaloupe-orange);
-    color: var(--cantaloupe-orange);
+    background: var(--background);
+    border: 2px solid var(--text);
+    color: var(--text);
 }
 
 .splash-button-secondary:hover {
-    background: rgba(255, 173, 122, 0.12);
+    background: var(--surface);
 }
 
 /* ========================================
@@ -261,7 +232,7 @@
 
     .splash-vinyl {
         top: 0;
-        right: -65%;
+        right: -60%;
 
         width: 160%;
         height: 100%;
@@ -270,9 +241,7 @@
     }
 
     .splash-overlay {
-        background: linear-gradient(90deg,
-                rgba(8, 11, 20, 0.96),
-                rgba(8, 11, 20, 0.70));
+        background: color-mix(in srgb, var(--background) 82%, transparent);
     }
 
     .splash-container {
