@@ -79,6 +79,12 @@ jobs:
           - 5432:5432
         options: --health-cmd "pg_isready" --health-interval 10s --health-timeout 5s --health-retries 5
 
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/listen_app_test
+      # Only the development database uses this, but Rails evaluates all of database.yml.
+      ROLE_PASSWORD: unused
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -89,9 +95,15 @@ jobs:
           bundler-cache: true
 
       - name: Run tests
-        env:
-          RAILS_ENV: test
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432/listen_app_test
-          # Only the development database uses this, but Rails evaluates all of database.yml.
-          ROLE_PASSWORD: unused
         run: bin/rails db:test:prepare test
+
+      - name: Run browser tests
+        run: bin/rails test:system
+
+      - name: Keep screenshots from failed browser tests
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots
+          path: ${{ github.workspace }}/tmp/screenshots
+          if-no-files-found: ignore
