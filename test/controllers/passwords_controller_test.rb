@@ -14,16 +14,26 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
 
     follow_redirect!
-    assert_notice "reset instructions sent"
+    assert_notice "Check your email for password reset instructions"
   end
 
-  test "create for an unknown user redirects but sends no mail" do
+  test "create for an unknown user shows an error and sends no mail" do
     post passwords_path, params: { email_address: "missing-user@example.com" }
-    assert_enqueued_emails 0
-    assert_redirected_to new_session_path
 
-    follow_redirect!
-    assert_notice "reset instructions sent"
+    assert_enqueued_emails 0
+    assert_response :unprocessable_content
+    assert_notice "No account found with that email address"
+    assert_select "input[type=email][value=?]", "missing-user@example.com"
+  end
+
+  test "create without a valid email address shows an error" do
+    [ "", "not-an-email" ].each do |email_address|
+      post passwords_path, params: { email_address: email_address }
+
+      assert_enqueued_emails 0
+      assert_response :unprocessable_content
+      assert_select "[role=alert]", /Enter a valid email address/
+    end
   end
 
   test "edit" do
@@ -41,7 +51,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   test "update" do
     assert_changes -> { @user.reload.password_digest } do
-      put password_path(@user.password_reset_token), params: { password: "new-password", password_confirmation: "new-password" }
+      put password_path(@user.password_reset_token), params: { password: "New-password1", password_confirmation: "New-password1" }
       assert_redirected_to new_session_path
     end
 
@@ -52,16 +62,22 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "update with non matching passwords" do
     token = @user.password_reset_token
     assert_no_changes -> { @user.reload.password_digest } do
-      put password_path(token), params: { password: "new-password", password_confirmation: "different-password" }
+      put password_path(token), params: { password: "New-password1", password_confirmation: "different-password" }
       assert_redirected_to edit_password_path(token)
     end
 
     follow_redirect!
-    assert_notice "Password confirmation doesn't match Password"
+    assert_notice "Password confirmation doesn't match the password\\."
   end
 
-  test "update with a short password" do
-    assert_password_rejected "short", "Password is too short"
+  test "update with a weak password" do
+    assert_password_rejected "short", "Password needs at least 8 characters, an uppercase letter, and a number"
+  end
+
+  test "update with the current password" do
+    @user.update!(password: "Current-password1")
+
+    assert_password_rejected "Current-password1", "Password can't be the same as your current one"
   end
 
   test "update with a blank password" do
@@ -71,7 +87,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "update signs the user out everywhere" do
     @user.sessions.create!
 
-    put password_path(@user.password_reset_token), params: { password: "new-password", password_confirmation: "new-password" }
+    put password_path(@user.password_reset_token), params: { password: "New-password1", password_confirmation: "New-password1" }
 
     assert_empty @user.sessions.reload
   end

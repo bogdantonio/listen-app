@@ -25,12 +25,17 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "create with mismatched passwords shows an error and keeps the email" do
-    assert_rejected "Password confirmation doesn't match Password", password_confirmation: "different-password"
+    assert_rejected "Password confirmation doesn't match the password\\.", password_confirmation: "different-password"
     assert_select "input[type=email][value=?]", "new@example.com"
   end
 
-  test "create with a short password shows an error" do
-    assert_rejected "Password is too short", password: "short", password_confirmation: "short"
+  test "create with a weak password shows an error" do
+    assert_rejected "Password needs at least 8 characters, an uppercase letter, and a number", password: "short", password_confirmation: "short"
+  end
+
+  test "create with empty fields shows an error for each" do
+    assert_rejected "Email address can't be blank", email_address: "", password: "", password_confirmation: ""
+    assert_select "[role=alert]", /Password can't be blank/
   end
 
   test "create with an email that is already registered shows an error" do
@@ -40,7 +45,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
   private
     def sign_up(**overrides)
       post registration_path, params: {
-        email_address: "new@example.com", password: "long-enough", password_confirmation: "long-enough", **overrides
+        email_address: "new@example.com", password: "Long-enough1", password_confirmation: "Long-enough1", **overrides
       }
     end
 

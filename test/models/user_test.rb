@@ -7,13 +7,27 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test "generates a username when none is given" do
-    user = User.create!(email_address: "new@example.com", password: "long-enough")
+    user = User.create!(email_address: "new@example.com", password: "Long-enough1")
     assert_match(/\Auser_\d+\z/, user.username)
   end
 
-  test "requires a password of at least 8 characters" do
-    assert_not build_user(password: "a" * 7).valid?
-    assert build_user(password: "a" * 8).valid?
+  test "requires a password that meets every requirement" do
+    assert build_user(password: "Abcdefg1").valid?
+
+    { "Abcdef1" => "at least 8 characters", "abcdefg1" => "an uppercase letter",
+      "ABCDEFG1" => "a lowercase letter", "Abcdefgh" => "a number" }.each do |password, missing|
+      user = build_user(password: password)
+
+      assert_not user.valid?
+      assert_equal [ "needs #{missing}" ], user.errors[:password]
+    end
+  end
+
+  test "rejects a new password equal to the current one" do
+    user = build_user.tap(&:save!)
+
+    assert_not user.update(password: "Long-enough1")
+    assert user.update(password: "Different-one1")
   end
 
   test "can be updated without changing the password" do
@@ -35,6 +49,6 @@ class UserTest < ActiveSupport::TestCase
 
   private
     def build_user(**attributes)
-      User.new(email_address: "new@example.com", password: "long-enough", username: "someone_new", **attributes)
+      User.new(email_address: "new@example.com", password: "Long-enough1", username: "someone_new", **attributes)
     end
 end

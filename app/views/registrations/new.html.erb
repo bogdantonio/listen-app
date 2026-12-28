@@ -20,7 +20,7 @@
     <% if @user.errors.any? %>
       <div class="auth-alert" role="alert">
         <% @user.errors.full_messages.each do |message| %>
-          <div><%= message %></div>
+          <div><%= message %>.</div>
         <% end %>
       </div>
     <% end %>
@@ -28,7 +28,7 @@
     <%= form_with url: registration_path,
                   local: true,
                   method: :post,
-                  html: { class: "signup-form" } do |form| %>
+                  html: { class: "signup-form", novalidate: true } do |form| %>
 
       <div class="signup-form-group">
         <%= form.label :email_address, "Email address" %>
@@ -41,26 +41,25 @@
             class: "signup-input" %>
       </div>
 
-      <div class="signup-form-group">
+      <div class="signup-form-group" data-controller="password-requirements">
         <%= form.label :password, "Password" %>
 
-        <%= form.password_field :password,
-            placeholder: "At least #{User::MIN_PASSWORD_LENGTH} characters",
-            minlength: User::MIN_PASSWORD_LENGTH,
+        <%= render "shared/password_field", form: form, attribute: :password,
+            placeholder: "Create a password",
             autocomplete: "new-password",
-            required: true,
-            maxlength: 72,
-            class: "signup-input" %>
+            class: "signup-input",
+            aria: { describedby: "password-requirements" },
+            data: { password_requirements_target: "input", action: "password-requirements#check" } %>
+
+        <%= render "shared/password_requirements", id: "password-requirements" %>
       </div>
 
       <div class="signup-form-group">
         <%= form.label :password_confirmation, "Confirm password" %>
         
-        <%= form.password_field :password_confirmation,
+        <%= render "shared/password_field", form: form, attribute: :password_confirmation,
             placeholder: "Repeat your password",
             autocomplete: "new-password",
-            required: true,
-            maxlength: 72,
             class: "signup-input" %>
       </div>
 
