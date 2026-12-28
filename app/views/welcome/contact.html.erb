@@ -1,0 +1,11 @@
+<% content_for :title, "Contact | Listen" %>
+
+<%= render "shared/navbar" %>
+
+<main class="text-page">
+  <h1>Contact<span class="brand-dot">.</span></h1>
+
+  <p>Questions, ideas or something not working? Send an email and we'll get back to you.</p>
+
+  <p><%= mail_to Rails.configuration.x.contact_email, class: "text-page-email" %></p>
+</main>

@@ -1,0 +1,25 @@
+<% content_for :title, "About | Listen" %>
+
+<%= render "shared/navbar" %>
+
+<main class="text-page">
+  <h1>About<span class="brand-dot">.</span></h1>
+
+  <p>
+    Listen is a simple place for music lovers to explore, organize, and keep track of what they listen to.
+  </p>
+
+  <p>
+    It is a personal project and still early. You can create an account today, and new features will arrive over time.
+  </p>
+
+  <h2>Photo credits</h2>
+
+  <p>The photos on the welcome page are from Unsplash.</p>
+
+  <ul>
+    <% welcome_photos.each do |photo| %>
+      <li><%= link_to photo[:by], photo[:url] %></li>
+    <% end %>
+  </ul>
+</main>

@@ -1,0 +1,55 @@
+/* Pages that are mostly text, such as about and contact. */
+
+.text-page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 24px;
+
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.text-page h1 {
+    margin: 0 0 24px;
+
+    font-size: clamp(44px, 8vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.text-page h2 {
+    margin: 48px 0 8px;
+
+    font-size: 20px;
+    letter-spacing: -0.3px;
+}
+
+.text-page p {
+    margin: 0 0 16px;
+}
+
+.text-page ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.text-page a {
+    color: var(--text);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.text-page a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.text-page a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.text-page-email {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}

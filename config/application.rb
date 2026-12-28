@@ -23,5 +23,8 @@ module ListenApp
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # Shown on the contact page. Set CONTACT_EMAIL to a real address before going live.
+    config.x.contact_email = ENV.fetch("CONTACT_EMAIL", "hello@example.com")
   end
 end

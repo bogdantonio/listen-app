@@ -1,0 +1,28 @@
+<% content_for :page_styles do %>
+  <%= stylesheet_link_tag "welcome/welcome", "data-turbo-track": "reload" %>
+<% end %>
+
+<%# Each visit picks a new photo, so don't flash the previous one from Turbo's cache first. %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-preview">
+<% end %>
+
+<div class="welcome-page" data-photo-tone="<%= @photo[:tone] %>">
+  <%= render "shared/navbar" %>
+
+  <%= image_tag "welcome/#{@photo[:file]}", alt: @photo[:alt], class: "welcome-photo",
+      style: "object-position: #{@photo[:focus]}", fetchpriority: "high" %>
+
+  <main class="welcome-content">
+    <h1 class="welcome-title">Listen<span class="brand-dot">.</span></h1>
+
+    <p class="welcome-tagline">Your music. Your space.</p>
+
+    <p class="welcome-description">
+      A simple place for music lovers to explore,
+      organize, and keep track of what they listen to.
+    </p>
+
+    <%= link_to "Sign up", new_registration_path, class: "welcome-button" %>
+  </main>
+</div>
