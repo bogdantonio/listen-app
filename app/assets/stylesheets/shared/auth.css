@@ -44,10 +44,15 @@
 }
 
 .auth-logo {
+    display: inline-block;
+    margin-bottom: 18px;
+    border-radius: 6px;
+}
+
+.auth-logo img {
+    display: block;
     width: 44px;
     height: 44px;
-
-    margin-bottom: 18px;
 }
 
 .auth-heading h1 {
@@ -149,6 +154,20 @@
     box-shadow: 0 0 0 1px var(--text);
 }
 
+.auth-input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.auth-input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 1px var(--error);
+}
+
+.field-error {
+    color: var(--error);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 /* ========================================
    PASSWORD LABEL AND LINK
 ======================================== */
@@ -209,6 +228,7 @@
     transform: translateY(0);
 }
 
+.auth-logo:focus-visible,
 .auth-button:focus-visible,
 .auth-secondary-button:focus-visible,
 .forgot-link:focus-visible {

@@ -24,19 +24,21 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[type=email][value=?]", @user.email_address
   end
 
-  test "create with an empty field shows an error and keeps the email" do
+  test "create with an empty password shows an error and keeps the email" do
     post session_path, params: { email_address: @user.email_address, password: "" }
 
     assert_response :unprocessable_content
-    assert_select "[role=alert]", /Enter your password/
+    assert_field_error :password, "Enter your password."
+    assert_select ".field-error", 1
     assert_select "input[type=email][value=?]", @user.email_address
   end
 
-  test "create without an email address shows an error" do
-    post session_path, params: { email_address: "", password: "password" }
+  test "create with empty fields shows an error for each" do
+    post session_path, params: { email_address: "", password: "" }
 
     assert_response :unprocessable_content
-    assert_select "[role=alert]", /Enter your email address/
+    assert_field_error :email_address, "Enter your email address."
+    assert_field_error :password, "Enter your password."
   end
 
   test "destroy" do

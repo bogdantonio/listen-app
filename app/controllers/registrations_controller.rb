@@ -13,6 +13,7 @@ class RegistrationsController < ApplicationController
       start_new_session_for @user
       redirect_to after_authentication_url
     else
+      @errors = @user.errors.to_hash(true)
       render :new, status: :unprocessable_content
     end
   end

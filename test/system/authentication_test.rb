@@ -36,18 +36,29 @@ class AuthenticationTest < ApplicationSystemTestCase
     assert_field "Password", type: "password", with: PASSWORD
   end
 
-  test "submitting empty fields shows alerts instead of browser popups" do
+  test "submitting empty fields shows an error under each field instead of browser popups" do
     visit new_session_path
     click_button "Log in"
-    assert_alert "Enter your email address."
+    assert_field_error "Email address", "Enter your email address."
+    assert_field_error "Password", "Enter your password."
 
     visit new_password_path
     click_button "Send reset instructions"
-    assert_alert "Enter a valid email address."
+    assert_field_error "Email address", "Enter a valid email address."
 
     visit new_registration_path
     click_button "Create account"
-    assert_alert "Email address can't be blank."
+    assert_field_error "Email address", "Email address can't be blank."
+    assert_field_error "Password", "Password can't be blank."
+  end
+
+  test "the first field with an error gets the focus" do
+    visit new_session_path
+    fill_in "Email address", with: "new@example.com"
+    click_button "Log in"
+
+    assert_field_error "Password", "Enter your password."
+    assert_field "Password", focused: true
   end
 
   test "resetting a password" do
@@ -55,7 +66,7 @@ class AuthenticationTest < ApplicationSystemTestCase
 
     visit edit_password_path(user.password_reset_token)
     reset_password_to PASSWORD
-    assert_alert "Password can't be the same as your current one."
+    assert_field_error "New password", "Password can't be the same as your current one."
 
     reset_password_to "Different-one1"
     assert_selector "[role=status]", text: "Password has been reset."
@@ -73,8 +84,10 @@ class AuthenticationTest < ApplicationSystemTestCase
       click_button "Update password"
     end
 
-    def assert_alert(text)
-      assert_selector "[role=alert]", text: text
+    def assert_field_error(label, text)
+      assert_selector ".form-group", text: label do |group|
+        group.has_css?("input[aria-invalid=true]") && group.has_css?(".field-error", text: text)
+      end
     end
 
     def assert_requirements(met:, unmet:)

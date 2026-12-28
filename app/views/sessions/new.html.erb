@@ -1,10 +1,10 @@
+<% content_for :title, "Log in | Listen" %>
+
 <main class="auth-page">
   <section class="auth-card">
 
     <div class="auth-heading">
-      <%= image_tag "audio-waveform.svg",
-          class: "auth-logo",
-          alt: "Listen logo" %>
+      <%= render "shared/auth_logo" %>
 
       <h1>Welcome back<span class="brand-dot">.</span></h1>
       <p>Log in to your Listen account.</p>
@@ -23,10 +23,12 @@
         <%= form.email_field :email_address,
             placeholder: "you@example.com",
             autocomplete: "username",
-            autofocus: true,
             required: true,
             value: params[:email_address],
-            class: "auth-input" %>
+            class: "auth-input",
+            **field_options(:email_address, autofocus: true) %>
+
+        <%= render "shared/field_errors", field: :email_address %>
       </div>
 
       <div class="form-group">
@@ -41,7 +43,10 @@
         <%= render "shared/password_field", form: form, attribute: :password,
             placeholder: "Enter your password",
             autocomplete: "current-password",
-            class: "auth-input" %>
+            class: "auth-input",
+            **field_options(:password) %>
+
+        <%= render "shared/field_errors", field: :password %>
       </div>
 
       <%= form.submit "Log in", class: "auth-button" %>

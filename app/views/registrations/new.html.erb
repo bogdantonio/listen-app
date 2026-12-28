@@ -1,10 +1,10 @@
+<% content_for :title, "Sign up | Listen" %>
+
 <main class="auth-page">
   <section class="auth-card">
 
     <div class="auth-heading">
-      <%= image_tag "audio-waveform.svg",
-          class: "auth-logo",
-          alt: "Listen logo" %>
+      <%= render "shared/auth_logo" %>
 
       <h1>Create an account<span class="brand-dot">.</span></h1>
       <p>Join Listen and make music your space.</p>
@@ -12,14 +12,6 @@
 
     <%= tag.div(flash[:alert], class: "auth-alert", role: "alert") if flash[:alert] %>
     <%= tag.div(flash[:notice], class: "auth-notice", role: "status") if flash[:notice] %>
-
-    <% if @user.errors.any? %>
-      <div class="auth-alert" role="alert">
-        <% @user.errors.full_messages.each do |message| %>
-          <div><%= message %>.</div>
-        <% end %>
-      </div>
-    <% end %>
 
     <%= form_with url: registration_path,
                   local: true,
@@ -34,7 +26,10 @@
             autocomplete: "email",
             required: true,
             value: @user.email_address,
-            class: "auth-input" %>
+            class: "auth-input",
+            **field_options(:email_address) %>
+
+        <%= render "shared/field_errors", field: :email_address %>
       </div>
 
       <div class="form-group" data-controller="password-requirements">
@@ -44,8 +39,10 @@
             placeholder: "Create a password",
             autocomplete: "new-password",
             class: "auth-input",
-            aria: { describedby: "password-requirements" },
-            data: { password_requirements_target: "input", action: "password-requirements#check" } %>
+            data: { password_requirements_target: "input", action: "password-requirements#check" },
+            **field_options(:password, describedby: "password-requirements") %>
+
+        <%= render "shared/field_errors", field: :password %>
 
         <%= render "shared/password_requirements", id: "password-requirements" %>
       </div>
@@ -56,7 +53,10 @@
         <%= render "shared/password_field", form: form, attribute: :password_confirmation,
             placeholder: "Repeat your password",
             autocomplete: "new-password",
-            class: "auth-input" %>
+            class: "auth-input",
+            **field_options(:password_confirmation) %>
+
+        <%= render "shared/field_errors", field: :password_confirmation %>
       </div>
 
       <%= form.submit "Create account", class: "auth-button" %>
