@@ -8,7 +8,7 @@ class PasswordsController < ApplicationController
 
   def create
     unless params[:email_address].to_s.strip.match?(URI::MailTo::EMAIL_REGEXP)
-      flash.now[:alert] = "Enter a valid email address."
+      @errors = { email_address: [ "Enter a valid email address" ] }
       return render :new, status: :unprocessable_content
     end
 
@@ -16,7 +16,7 @@ class PasswordsController < ApplicationController
       PasswordsMailer.reset(user).deliver_later
       redirect_to new_session_path, notice: "Check your email for password reset instructions."
     else
-      flash.now[:alert] = "No account found with that email address."
+      @errors = { email_address: [ "No account found with that email address" ] }
       render :new, status: :unprocessable_content
     end
   end
@@ -28,12 +28,14 @@ class PasswordsController < ApplicationController
     password_params = params.permit(:password, :password_confirmation)
 
     if password_params[:password].blank?
-      redirect_to edit_password_path(params[:token]), alert: "Password can't be blank."
+      @errors = { password: [ "Password can't be blank" ] }
+      render :edit, status: :unprocessable_content
     elsif @user.update(password_params)
       @user.sessions.destroy_all
       redirect_to new_session_path, notice: "Password has been reset."
     else
-      redirect_to edit_password_path(params[:token]), alert: @user.errors.full_messages.map { |message| "#{message}." }.join(" ")
+      @errors = @user.errors.to_hash(true)
+      render :edit, status: :unprocessable_content
     end
   end
 

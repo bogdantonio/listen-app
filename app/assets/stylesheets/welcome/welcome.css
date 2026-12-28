@@ -1,0 +1,168 @@
+/* ========================================
+   WELCOME PAGE
+======================================== */
+
+/* The photo fills the left half, behind the logo. */
+
+.welcome-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.welcome-page .navbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    z-index: 1;
+}
+
+/* ========================================
+   PHOTO
+======================================== */
+
+.welcome-photo {
+    grid-column: 1;
+    grid-row: 1 / -1;
+
+    /* Lets the page set the height, not the photo */
+    height: 0;
+    min-height: 100%;
+    width: 100%;
+
+    object-fit: cover;
+    background: var(--border);
+}
+
+/* Dims the photo so it doesn't glare against the dark theme */
+
+@media (prefers-color-scheme: dark) {
+    .welcome-photo {
+        filter: brightness(0.86);
+    }
+}
+
+/* The logo sits on the photo here, so the photo decides if it is the light or the dark theme version. */
+
+@media (min-width: 769px) {
+    .welcome-page[data-photo-tone="light"] .navbar-brand {
+        color: #101113;
+    }
+
+    .welcome-page[data-photo-tone="dark"] .navbar-brand {
+        color: #F1F2F4;
+    }
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.welcome-content {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    /* The bottom is taller to center the text in the window, not under the navbar */
+    padding: 32px 40px 112px clamp(40px, 6vw, 110px);
+}
+
+.welcome-title {
+    margin: 0 0 24px;
+
+    font-size: clamp(98px, 15vw, 240px);
+    line-height: 0.98;
+}
+
+.welcome-tagline {
+    margin: 0 0 12px;
+
+    font-size: clamp(22px, 2.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.welcome-description {
+    max-width: 500px;
+    margin: 0 0 32px;
+
+    color: var(--text-muted);
+    font-size: 19px;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.welcome-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 200px;
+    min-height: 54px;
+    padding: 0 28px;
+
+    background: var(--primary);
+    border-radius: 12px;
+
+    color: var(--on-primary);
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s,
+        background-color 0.2s;
+}
+
+.welcome-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.welcome-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+/* The photo moves between the navbar and the text. */
+
+@media (max-width: 768px) {
+    .welcome-page {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(300px, 46svh) 1fr;
+    }
+
+    .welcome-photo {
+        grid-row: 2;
+    }
+
+    .welcome-content {
+        grid-column: 1;
+        grid-row: 3;
+        padding: 28px 20px 32px;
+    }
+
+    .welcome-title {
+        margin-bottom: 18px;
+    }
+
+    .welcome-description {
+        margin-bottom: 24px;
+        font-size: 17px;
+    }
+
+    .welcome-button {
+        width: 100%;
+    }
+}

@@ -8,11 +8,11 @@ class SessionsController < ApplicationController
   def create
     credentials = params.permit(:email_address, :password)
 
-    if credentials[:email_address].blank?
-      flash.now[:alert] = "Enter your email address."
-      render :new, status: :unprocessable_content
-    elsif credentials[:password].blank?
-      flash.now[:alert] = "Enter your password."
+    @errors = {}
+    @errors[:email_address] = [ "Enter your email address" ] if credentials[:email_address].blank?
+    @errors[:password] = [ "Enter your password" ] if credentials[:password].blank?
+
+    if @errors.any?
       render :new, status: :unprocessable_content
     elsif user = User.authenticate_by(credentials)
       start_new_session_for user

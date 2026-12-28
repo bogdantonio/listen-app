@@ -25,21 +25,21 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "create with mismatched passwords shows an error and keeps the email" do
-    assert_rejected "Password confirmation doesn't match the password\\.", password_confirmation: "different-password"
+    assert_rejected :password_confirmation, "Password confirmation doesn't match the password.", password_confirmation: "different-password"
     assert_select "input[type=email][value=?]", "new@example.com"
   end
 
   test "create with a weak password shows an error" do
-    assert_rejected "Password needs at least 8 characters, an uppercase letter, and a number", password: "short", password_confirmation: "short"
+    assert_rejected :password, "Password needs at least 8 characters, an uppercase letter, and a number", password: "short", password_confirmation: "short"
   end
 
   test "create with empty fields shows an error for each" do
-    assert_rejected "Email address can't be blank", email_address: "", password: "", password_confirmation: ""
-    assert_select "[role=alert]", /Password can't be blank/
+    assert_rejected :email_address, "Email address can't be blank", email_address: "", password: "", password_confirmation: ""
+    assert_field_error :password, "Password can't be blank."
   end
 
   test "create with an email that is already registered shows an error" do
-    assert_rejected "Email address has already been taken", email_address: users(:one).email_address.upcase
+    assert_rejected :email_address, "Email address has already been taken", email_address: users(:one).email_address.upcase
   end
 
   private
@@ -49,13 +49,13 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
       }
     end
 
-    def assert_rejected(message, **overrides)
+    def assert_rejected(field, message, **overrides)
       assert_no_difference -> { User.count } do
         sign_up(**overrides)
       end
 
       assert_response :unprocessable_content
-      assert_select "[role=alert]", /#{message}/
+      assert_field_error field, message
       assert cookies[:session_id].blank?
     end
 end

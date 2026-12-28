@@ -22,7 +22,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
     assert_enqueued_emails 0
     assert_response :unprocessable_content
-    assert_notice "No account found with that email address"
+    assert_field_error :email_address, "No account found with that email address"
     assert_select "input[type=email][value=?]", "missing-user@example.com"
   end
 
@@ -32,7 +32,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
       assert_enqueued_emails 0
       assert_response :unprocessable_content
-      assert_select "[role=alert]", /Enter a valid email address/
+      assert_field_error :email_address, "Enter a valid email address"
     end
   end
 
@@ -63,11 +63,10 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     token = @user.password_reset_token
     assert_no_changes -> { @user.reload.password_digest } do
       put password_path(token), params: { password: "New-password1", password_confirmation: "different-password" }
-      assert_redirected_to edit_password_path(token)
     end
 
-    follow_redirect!
-    assert_notice "Password confirmation doesn't match the password\\."
+    assert_response :unprocessable_content
+    assert_field_error :password_confirmation, "Password confirmation doesn't match the password."
   end
 
   test "update with a weak password" do
@@ -98,11 +97,10 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
       assert_no_changes -> { @user.reload.password_digest } do
         put password_path(token), params: { password: password, password_confirmation: password }
-        assert_redirected_to edit_password_path(token)
       end
 
-      follow_redirect!
-      assert_notice message
+      assert_response :unprocessable_content
+      assert_field_error :password, message
     end
 
     def assert_notice(text)

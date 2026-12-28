@@ -1,12 +1,12 @@
+<% content_for :title, "Forgot your password? | Listen" %>
+
 <main class="auth-page">
   <section class="auth-card">
 
     <div class="auth-heading">
-      <%= image_tag "audio-waveform.svg",
-          class: "auth-logo",
-          alt: "Listen logo" %>
+      <%= render "shared/auth_logo" %>
 
-      <h1>Forgot your password<span class="orange-text">?</span></h1>
+      <h1>Forgot your password<span class="brand-dot">?</span></h1>
 
       <p>
         No worries! Enter your email address and we'll send
@@ -37,9 +37,11 @@
             placeholder: "you@example.com",
             autocomplete: "username",
             required: true,
-            autofocus: true,
             value: params[:email_address],
-            class: "auth-input" %>
+            class: "auth-input",
+            **field_options(:email_address, autofocus: true) %>
+
+        <%= render "shared/field_errors", field: :email_address %>
       </div>
 
       <%= form.submit "Send reset instructions",

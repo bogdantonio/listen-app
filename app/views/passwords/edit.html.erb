@@ -1,12 +1,12 @@
+<% content_for :title, "Update your password | Listen" %>
+
 <main class="auth-page">
   <section class="auth-card">
 
     <div class="auth-heading">
-      <%= image_tag "audio-waveform.svg",
-          class: "auth-logo",
-          alt: "Listen logo" %>
+      <%= render "shared/auth_logo" %>
 
-      <h1>Update your password<span class="orange-text">.</span></h1>
+      <h1>Update your password<span class="brand-dot">.</span></h1>
 
       <p>
         Choose a new password for your Listen account.
@@ -24,12 +24,13 @@
         <%= form.label :password, "New password" %>
 
         <%= render "shared/password_field", form: form, attribute: :password,
-            autofocus: true,
             placeholder: "Enter new password",
             autocomplete: "new-password",
             class: "auth-input",
-            aria: { describedby: "password-requirements" },
-            data: { password_requirements_target: "input", action: "password-requirements#check" } %>
+            data: { password_requirements_target: "input", action: "password-requirements#check" },
+            **field_options(:password, autofocus: true, describedby: "password-requirements") %>
+
+        <%= render "shared/field_errors", field: :password %>
 
         <%= render "shared/password_requirements", id: "password-requirements" %>
       </div>
@@ -40,7 +41,10 @@
         <%= render "shared/password_field", form: form, attribute: :password_confirmation,
             placeholder: "Repeat new password",
             autocomplete: "new-password",
-            class: "auth-input" %>
+            class: "auth-input",
+            **field_options(:password_confirmation) %>
+
+        <%= render "shared/field_errors", field: :password_confirmation %>
       </div>
 
       <%= form.submit "Update password", class: "auth-button" %>
