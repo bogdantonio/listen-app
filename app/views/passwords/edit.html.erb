@@ -1,0 +1,51 @@
+<main class="auth-page">
+  <section class="auth-card">
+
+    <div class="auth-heading">
+      <%= image_tag "audio-waveform.svg",
+          class: "auth-logo",
+          alt: "Listen logo" %>
+
+      <h1>Update your password<span class="orange-text">.</span></h1>
+
+      <p>
+        Choose a new password for your Listen account.
+      </p>
+    </div>
+
+    <%= tag.div(flash[:alert], class: "auth-alert", role: "alert") if flash[:alert] %>
+    <%= tag.div(flash[:notice], class: "auth-notice", role: "status") if flash[:notice] %>
+
+    <%= form_with url: password_path(params[:token]),
+                  method: :put,
+                  html: { class: "auth-form", novalidate: true } do |form| %>
+
+      <div class="form-group" data-controller="password-requirements">
+        <%= form.label :password, "New password" %>
+
+        <%= render "shared/password_field", form: form, attribute: :password,
+            autofocus: true,
+            placeholder: "Enter new password",
+            autocomplete: "new-password",
+            class: "auth-input",
+            aria: { describedby: "password-requirements" },
+            data: { password_requirements_target: "input", action: "password-requirements#check" } %>
+
+        <%= render "shared/password_requirements", id: "password-requirements" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password_confirmation, "Confirm new password" %>
+
+        <%= render "shared/password_field", form: form, attribute: :password_confirmation,
+            placeholder: "Repeat new password",
+            autocomplete: "new-password",
+            class: "auth-input" %>
+      </div>
+
+      <%= form.submit "Update password", class: "auth-button" %>
+
+    <% end %>
+
+  </section>
+</main>
